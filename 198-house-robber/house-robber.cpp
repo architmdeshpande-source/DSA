@@ -2,18 +2,17 @@ class Solution {
 public:
     int rob(vector<int>& nums) {
         int n = nums.size();
-        int prev1 = nums[0];
-        int prev2 = 0;
+        int temp1 = 0;
+        int temp2 = nums[0];
 
         for(int i = 1; i<n; i++){
-            int left = prev1;
-            int right = 0;
-            if(i>1) right = prev2 + nums[i];
-            else right = nums[i];
-            int curr = max(left, right);
-            prev2 = prev1;
-            prev1 = curr;
+            int pick = nums[i];
+            if(i>1) pick+=temp1;
+            int notPick = temp2;
+            int curr = max(pick, notPick);
+            temp1 = temp2;
+            temp2 = curr;
         }
-        return prev1;
+        return temp2;
     }
 };
