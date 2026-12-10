@@ -1,30 +1,25 @@
 class Solution {
 private:
-    bool helper(int n, int sum, vector<int>& arr){
-        vector<int> prev(sum+1, 0);
-        vector<int> curr(sum+1, 0);
-        curr[0] = prev[0] = true;
-        if(arr[0]<=sum) prev[arr[0]] = true;
+    bool f(int idx, int sum, vector<int>& nums, vector<vector<int>>& dp){
+        if(sum == 0) return true;
+        if(idx == 0) return (nums[0] == sum);
+        if(dp[idx][sum]!=-1) return dp[idx][sum];
 
-        for(int i = 1; i<n; i++){
-            for(int j = 1; j<=sum; j++){
-                bool notTake = prev[j];
-                bool take = false;
-                if(arr[i]<=j) take = prev[j - arr[i]];
-                curr[j] = take || notTake;
-            }
-            prev = curr;
-        }
-        return prev[sum];
+        bool pick = false;
+        if(nums[idx]<=sum) pick  = f(idx-1, sum-nums[idx], nums, dp);
+        bool notPick = f(idx-1, sum, nums, dp);
+
+        return dp[idx][sum] = pick || notPick;
     }
 public:
     bool canPartition(vector<int>& nums) {
         int n = nums.size();
         int sum = 0;
         for(int i = 0; i<n; i++){
-            sum+=nums[i];
+            sum+= nums[i];
         }
         if(sum%2 == 1) return false;
-        else return helper(n, sum/2, nums);
+        vector<vector<int>> dp(n, vector<int>((sum/2)+1, -1));
+        return f(n-1, sum/2, nums, dp);
     }
 };
