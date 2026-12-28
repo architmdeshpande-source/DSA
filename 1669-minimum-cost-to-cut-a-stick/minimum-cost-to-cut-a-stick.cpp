@@ -17,8 +17,18 @@ public:
         sort(cuts.begin(), cuts.end());
         cuts.push_back(n);
         cuts.insert(cuts.begin(), 0);
-        vector<vector<int>> dp(c+2, vector<int>(c+2, -1));
+        vector<vector<int>> dp(c+2, vector<int>(c+2, 0));
 
-        return f(1, c, cuts, dp);
+        for(int i = c; i>=1; i--){
+            for(int j = i; j<=c; j++){
+                int mini = INT_MAX;
+                for(int k = i; k<=j; k++){
+                    int cost = cuts[j+1] - cuts[i-1] + dp[i][k-1] + dp[k+1][j];
+                    mini = min(cost, mini);
+                }
+                dp[i][j] = mini;
+            }
+        }
+        return dp[1][c];
     }
 };
